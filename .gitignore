@@ -108,3 +108,6 @@ out/jak2/fr3.rar
 goalc-report.html
 .vscode/PythonImportHelper-v2-Completion.json
 _new-all-types.gc
+
+# Local disc images
+*.iso
