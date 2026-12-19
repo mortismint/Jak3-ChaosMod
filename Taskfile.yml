@@ -11,10 +11,6 @@ tasks:
   # SETTINGS / CONFIGURATION
   settings:
     - "{{.PYTHON}} ./scripts/tasks/update-env.py --info"
-  set-game-jak1:
-    - "{{.PYTHON}} ./scripts/tasks/update-env.py --game jak1"
-  set-game-jak2:
-    - "{{.PYTHON}} ./scripts/tasks/update-env.py --game jak2"
   set-game-jak3:
     - "{{.PYTHON}} ./scripts/tasks/update-env.py --game jak3"
   set-game-jakx:
@@ -23,22 +19,10 @@ tasks:
     desc: "aka black label"
     cmds:
       - "{{.PYTHON}} ./scripts/tasks/update-env.py --decomp_config ntscv1"
-  set-decomp-ntscv2:
-    desc: "aka red label"
-    cmds:
-      - "{{.PYTHON}} ./scripts/tasks/update-env.py --decomp_config ntscv2"
   set-decomp-pal:
     desc: "PAL region version"
     cmds:
       - "{{.PYTHON}} ./scripts/tasks/update-env.py --decomp_config pal"
-  set-decomp-ntscjp:
-    desc: "NTSC-J region version"
-    cmds:
-      - "{{.PYTHON}} ./scripts/tasks/update-env.py --decomp_config ntscjp"
-  set-decomp-ntscko:
-    desc: "NTSC-K region version"
-    cmds:
-      - "{{.PYTHON}} ./scripts/tasks/update-env.py --decomp_config ntscko"
   # GENERAL
   extract:
     desc: "Extracts the game's assets from './iso_data' with the set decompiler config"

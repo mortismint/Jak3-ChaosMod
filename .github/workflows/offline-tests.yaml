@@ -106,26 +106,6 @@ jobs:
           PREP_BIN=false ./.github/scripts/releases/extract_build_unix.sh ./ci-artifacts ./build ./
           cp ./build/decompiler/extractor ./ci-artifacts
 
-      - name: Install Jak 1
-        run: |
-          cd ./ci-artifacts
-          ./extractor ~/isos/jak1_ntsc.iso --game jak1 --extract --validate --proj-path "$PWD/data"
-          ./extractor ~/isos/jak1_ntsc.iso --game jak1 --decompile --proj-path "$PWD/data"
-          ./extractor ~/isos/jak1_ntsc.iso --game jak1 --compile --proj-path "$PWD/data"
-          rm -r ./data/out || true
-          rm -r ./data/iso_data || true
-          rm -r ./data/decompiler_out || true
-
-      - name: Install Jak 2
-        run: |
-          cd ./ci-artifacts
-          ./extractor ~/isos/jak2_ntsc.iso --game jak2 --extract --validate --proj-path "$PWD/data"
-          ./extractor ~/isos/jak2_ntsc.iso --game jak2 --decompile --proj-path "$PWD/data"
-          ./extractor ~/isos/jak2_ntsc.iso --game jak2 --compile --proj-path "$PWD/data"
-          rm -r ./data/out || true
-          rm -r ./data/iso_data || true
-          rm -r ./data/decompiler_out || true
-
       - name: Install Jak 3
         run: |
           cd ./ci-artifacts
@@ -139,20 +119,6 @@ jobs:
       - name: Cleanup Installation
         run: |
           rm -r ./ci-artifacts || true
-
-      - name: Run Offline Tests - Jak 1
-        run: |
-          7z x ~/isos/jak1_ntsc.iso -o./iso_data/jak1 -aos
-          task set-game-jak1
-          task offline-tests
-          rm -rf ./iso_data/jak1/*
-
-      - name: Run Offline Tests - Jak 2
-        run: |
-          7z x ~/isos/jak2_ntsc.iso -o./iso_data/jak2 -aos
-          task set-game-jak2
-          task offline-tests
-          rm -rf ./iso_data/jak2/*
 
       - name: Run Offline Tests - Jak 3
         run: |

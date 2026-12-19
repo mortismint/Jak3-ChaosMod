@@ -48,3 +48,15 @@ The extractor replaces iso_data/jak3. After successful extraction restore the tr
 Local logs are phase0.log, boot.log and boot-errors.log. To capture launch output, append `1> boot.log 2> boot-errors.log` to the launch command. The build reported missing texture lookups and defaulted some mesh colors to white. The boot log includes unknown script entities and an initial no-auto-save message. A new bank0.bin appeared under the isolated profile. No full-game graphics or save/reload test was performed.
 
 The release runtime reached the title screen and then live gameplay on the opening Spargus arena platforms above the lava. This was a startup smoke test.
+
+## Shared dependencies
+
+This checkout targets Jak 3. The task defaults select jak3 and ntsc_v1. Run `task set-game-jak3` if an existing scripts/tasks/.env still selects another game, then check `task settings`.
+
+The Jak 3 project compiles pckernel-h.gc, pckernel-common.gc, and debug/pc-debug-common.gc from goal_src/jak1/pc. The Jak 3 decompiler configuration references decompiler/config/jak2/all-types.gc. Keep these paths, the shared font databases, and the native code linked into the multi-game tools. The standalone Jak 1 and Jak 2 projects, their asset sets, and their offline reference data are omitted. Full upstream multi-game test runs require an upstream checkout.
+
+## Cleanup verification
+
+A fresh Windows checkout with the earlier game projects removed passed strict extraction and decompilation. The bundled Release extractor built all 3,514 targets in 175.478 seconds. The game reached live Spargus arena gameplay with movement and the HUD visible in a separate test profile.
+
+Compared with Phase 0, both builds logged the same 88 error-level messages. Runtime output paths matched. SHA-256 hashes matched for 762 of 763 files under out/jak3/iso. The test zone TSZ.DGO and 241 of 274 files under out/jak3/fr3 differed. The logged uncompressed level sizes matched as a group. The cause of the byte differences was not established. This check covers the opening arena, not every level or a native C++ rebuild.

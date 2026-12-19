@@ -4,8 +4,6 @@
 ;; Jak 3 Project File
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; see goal_src/jak1/game.gp for more detailed explanation
-
 ;;;;;;;;;;;;;;;;;;;;;;;
 ;; Inputs from ISO
 ;;;;;;;;;;;;;;;;;;;;;;;

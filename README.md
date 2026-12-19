@@ -1,30 +1,35 @@
 # Jak 3 Chaos Mod
 
-A work-in-progress [OpenGOAL](https://github.com/open-goal/jak-project) mod inspired by GTA Chaos Mod. The idea is simple. Every 30 seconds, the game picks an effect or lets Twitch chat decide what happens next.
+Imagine lining up a jump in Spargus just as chat votes for Moon Gravity.
 
-**Current status — playable baseline.** The opening Spargus arena has been tested on Windows. The game still plays normally. Chaos effects, voting, and the HUD are planned.
+Jak 3 Chaos Mod is an OpenGOAL project inspired by GTA Chaos Mod. The plan is to trigger a random effect every 30 seconds or let Twitch viewers vote on what happens next.
 
-## Try the baseline
+**Development status** — The current build plays Jak 3 without chaos effects. The effect system, Twitch voting, and HUD are planned.
 
-Follow the [Windows setup guide](docs/SETUP.md) to validate your own NTSC-U Jak 3 disc image, build the game, and launch with a separate save profile. The tested disc serial is `SCUS-97330`. Game data is not included.
+## Run the development build
 
-## Planned gameplay
+You need Windows x64, Git, and your own supported Jak 3 PS2 disc image. The tested US release is `SCUS-97330`. No disc image or extracted game data is included.
 
-- **Random effects** — Play offline with a configurable timer. Moon Gravity would lower gravity for a short time. YEET would launch Jak straight up.
-- **Twitch voting** — Choose from three or four eligible effects each round, with one active vote per viewer.
-- **In-game HUD** — See the countdown, vote totals, and time remaining on active effects.
+1. Follow the [setup guide](docs/SETUP.md) to check out the project, validate the disc, and build the game.
+2. Run this command in PowerShell from the repository root. It keeps test saves separate from your usual OpenGOAL profile.
 
-The first development milestone is a small set of reversible effects. They should pause during loading and cutscenes, respect mission restrictions, and restore normal gameplay when disabled.
+```powershell
+./out/build/Release/bin/gk.exe -v --game jak3 --config-path "$PWD\out\phase0-profile" -- -boot -fakeiso
+```
 
-## Repository guide
+## Planned effects
 
-| Path | Purpose |
+| Effect | What happens |
 | --- | --- |
-| [docs/SETUP.md](docs/SETUP.md) | Build commands, launch options, and test results |
-| [goal_src/jak3](goal_src/jak3/) | Jak 3 gameplay code |
-| [goal_src/jak3/game.gp](goal_src/jak3/game.gp) | Jak 3 build definition |
-| [decompiler/config/jak3](decompiler/config/jak3/) | Disc extraction and decompiler settings |
+| Moon Gravity | Jumps carry Jak higher and he falls more slowly. |
+| Mirror Universe | Movement controls reverse for a short time. |
+| YEET | Jak launches straight up. |
+| Weapon Roulette | The game switches to another weapon Jak can use. |
 
-## Credits
+The first milestone is offline play with a configurable timer and reversible effects. Later, viewers will vote once per round from a shortlist of compatible effects. The HUD will show the countdown, votes, and remaining time on active effects.
 
-Built on [OG-Mod-Base](https://github.com/OpenGOAL-Mods/OG-Mod-Base) and [OpenGOAL](https://github.com/open-goal/jak-project). The shared engine, compiler, and tools are included so developers can build the game from source. See the [ISC license](LICENSE).
+## Development
+
+Start with the [Jak 3 gameplay code](goal_src/jak3/), [build definition](goal_src/jak3/game.gp), or [disc configuration](decompiler/config/jak3/). Some dependencies still live in folders named for earlier games. See the [build notes](docs/SETUP.md#shared-dependencies) before pruning them.
+
+Based on [OG-Mod-Base](https://github.com/OpenGOAL-Mods/OG-Mod-Base) and [OpenGOAL](https://github.com/open-goal/jak-project). See the [license](LICENSE).
